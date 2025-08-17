@@ -1,0 +1,25 @@
+cat > .devcontainer/devcontainer.json << 'EOF'
+{
+  "name": "C/C++ Dev",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace",
+  "remoteUser": "dev",
+  "settings": {
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "C_Cpp.default.compilerPath": "/usr/bin/gcc"
+  },
+  "extensions": [
+    "ms-vscode.cpptools",
+    "ms-vscode.cpptools-extension-pack",
+    "ms-vscode.cmake-tools",
+    "vadimcn.vscode-lldb"
+  ],
+  "postCreateCommand": "gcc --version && g++ --version && gdb --version",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind"
+  ]
+}
+EOF
